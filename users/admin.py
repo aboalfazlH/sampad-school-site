@@ -16,6 +16,16 @@ class CUserAdmin(UserAdmin):
     form = UserAdminChangeForm
     add_form = UserAdminCreationForm
 
+    add_fieldsets = (
+        (
+            None,
+            {
+                "classes":("wide",),
+                "fields":("national_code","phone_number","email","username","first_name","last_name")
+            }
+        ),
+    )
+
 admin.site.register(Student)
 admin.site.register(Teacher)
 admin.site.register(Parents)

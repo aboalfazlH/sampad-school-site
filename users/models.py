@@ -3,10 +3,19 @@ from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.validators import UnicodeUsernameValidator as username_validator
 from django.core.validators import RegexValidator
 
+
 REGEXS = {
     "phone_number":r'^(?:(?:\+?98)|0)?9\d{2}[-\s]?\d{3}[-\s]?\d{4}$',
     "natinoal_code":r'^[0-9]{10}$'
 }
+Grades = (
+    ("seven_1","دانش یک"),
+    ("seven_2","دانش دو"),
+    ("eight_1","تلاش یک"),
+    ("eight_2","تلاش دو"),
+    ("ninth_1","پویش یک"),
+    ("ninth_2","پویش دو"),
+)
 
 class User(AbstractUser):
     phone_number = models.CharField(verbose_name="شماره تلفن",validators=[RegexValidator(REGEXS["phone_number"])],max_length=110)
@@ -46,7 +55,8 @@ class User(AbstractUser):
 
 class Student(models.Model):
     """دانش آموز"""
-    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name="student",verbose_name="کاربر مربوطه")
+    grade = models.CharField(max_length=20,choices=Grades,verbose_name="کلاس تحصیلی")
     
     class Meta:
         verbose_name = 'دانش آموز'
@@ -54,7 +64,7 @@ class Student(models.Model):
 
 class Teacher(models.Model):
     """معلم"""
-    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name="teacher",verbose_name="کاربر مربوطه")
     
     class Meta:
         verbose_name = 'معلم'
@@ -62,7 +72,7 @@ class Teacher(models.Model):
 
 class Parents(models.Model):
     """والدین"""
-    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name="parents",verbose_name="کاربر مربوطه")
     
     class Meta:
         verbose_name = 'ولی'
@@ -70,7 +80,7 @@ class Parents(models.Model):
 
 class Deputy(models.Model):
     """معاون"""
-    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name="deputy",verbose_name="کاربر مربوطه")
     
     class Meta:
         verbose_name = 'معاون'
@@ -78,7 +88,7 @@ class Deputy(models.Model):
 
 class Manager(models.Model):
     """مدیر"""
-    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name="manager",verbose_name="کاربر مربوطه")
     
     class Meta:
         verbose_name = 'مدیر'
@@ -86,8 +96,14 @@ class Manager(models.Model):
 
 class Consultant(models.Model):
     """مشاور"""
-    user = models.OneToOneField(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE,related_name="consultant",verbose_name="کاربر مربوطه")
     
     class Meta:
         verbose_name = 'مشاور'
         verbose_name_plural = 'مشاور ها'
+
+# I'll be back in a jiffy.
+# ache = pain
+# mime = pantomime
+# sore = painful
+# drugstore = pharmacy
