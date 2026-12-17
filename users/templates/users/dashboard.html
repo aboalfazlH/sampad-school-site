@@ -1,0 +1,9 @@
+
+<h2>{{ dashboard_title }}</h2>
+
+<p>خوش آمدید {{ request.user.get_full_name }}</p>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">خروج از حساب</button>
+</form>

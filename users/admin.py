@@ -4,7 +4,7 @@ from .models import (
     User,
     Student,
     Teacher,
-    Parents,
+    Parent,
     Deputy,
     Manager,
     Consultant
@@ -21,14 +21,14 @@ class CUserAdmin(UserAdmin):
             None,
             {
                 "classes":("wide",),
-                "fields":("national_code","phone_number","email","username","first_name","last_name")
+                "fields":("national_code","phone_number","email","username","first_name","last_name","password1","password2")
             }
         ),
     )
 
 admin.site.register(Student)
 admin.site.register(Teacher)
-admin.site.register(Parents)
+admin.site.register(Parent)
 admin.site.register(Deputy)
 admin.site.register(Manager)
 admin.site.register(Consultant)
