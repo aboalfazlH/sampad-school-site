@@ -1,7 +1,7 @@
 from django.db import models
 from django.db.models import Q
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 
 GRADE_LEVELS = [
@@ -216,7 +216,11 @@ class SubjectGrade(models.Model):
         decimal_places=2,
         null=True,
         blank=True,
-        verbose_name="نمره تکوینی"
+        verbose_name="نمره تکوینی",
+        validators=[
+            MinValueValidator(0),
+            MaxValueValidator(20),
+        ],
     )
 
     final_score = models.DecimalField(
@@ -224,7 +228,11 @@ class SubjectGrade(models.Model):
         decimal_places=2,
         null=True,
         blank=True,
-        verbose_name="نمره پایانی"
+        verbose_name="نمره پایانی",
+        validators=[
+            MinValueValidator(0),
+            MaxValueValidator(20),
+        ],
     )
 
     

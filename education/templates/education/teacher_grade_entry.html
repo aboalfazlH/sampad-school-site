@@ -1,0 +1,87 @@
+
+{% extends "base/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2>ورود نمرات دانش‌آموزان</h2>
+
+    <div class="mb-4">
+        <p>درس: {{ assignment.subject.name }}</p>
+        <p>کلاس: {{ assignment.classroom.name }}</p>
+        <p>سال تحصیلی: {{ assignment.academic_year.title }}</p>
+        <p>ترم: {{ term }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ formset.management_form }}
+
+        {{ formset.non_form_errors }}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام دانش‌آموز</th>
+                        <th>نمره تکوینی</th>
+                        <th>نمره پایانی</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for form in formset %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                {{ form.enrollment }}
+
+                                {% with student=form.initial.enrollment.student %}
+                                    {{ student.user.get_full_name }}
+                                {% endwith %}
+
+                                {{ form.enrollment.errors }}
+                            </td>
+
+                            <td>
+                                {{ form.formative_score }}
+                                {{ form.formative_score.errors }}
+                            </td>
+
+                            <td>
+                                {{ form.final_score }}
+                                {{ form.final_score.errors }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">
+                                دانش‌آموزی در این کلاس ثبت‌نام نشده است.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% if formset.forms %}
+            <button type="submit" class="btn btn-success">
+                ذخیره تمام نمرات
+            </button>
+        {% endif %}
+
+        <a
+            href="{% url 'teacher_assignments' %}"
+            class="btn btn-secondary"
+        >
+            بازگشت
+        </a>
+    </form>
+
+</div>
+{% endblock %}

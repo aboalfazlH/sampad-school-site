@@ -75,24 +75,24 @@ class User(AbstractUser):
             or self.national_code
         )
 
-    def get_user_dashboard(user):
-        if hasattr(user, "student"):
-            return "student_dashboard"
-
-        if hasattr(user, "teacher"):
-            return "teacher_dashboard"
-
-        if hasattr(user, "parent"):
-            return "parents_dashboard"
-
-        if hasattr(user, "manager"):
+    def get_user_dashboard(self):
+        if hasattr(self, "manager"):
             return "manager_dashboard"
 
-        if hasattr(user, "deputy"):
+        if hasattr(self, "deputy"):
             return "deputy_dashboard"
 
-        if hasattr(user, "consultant"):
+        if hasattr(self, "teacher"):
+            return "teacher_dashboard"
+
+        if hasattr(self, "consultant"):
             return "consultant_dashboard"
+
+        if hasattr(self, "parent"):
+            return "parents_dashboard"
+
+        if hasattr(self, "student"):
+            return "student_dashboard"
 
         return "home"
 

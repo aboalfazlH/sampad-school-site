@@ -1,0 +1,45 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">کلاس‌ها و درس‌های من</h2>
+
+    {% for assignment in assignments %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>
+                    {{ assignment.subject.name }}
+                </h5>
+
+                <p>
+                    کلاس: {{ assignment.classroom.name }}
+                </p>
+
+                <p>
+                    پایه: {{ assignment.subject.get_grade_level_display }}
+                </p>
+
+                <p>
+                    سال تحصیلی: {{ assignment.academic_year.title }}
+                </p>
+
+                <a
+                    href="{% url 'teacher_grade_entry' assignment.pk 1 %}"
+                    class="btn btn-primary"
+                >
+                    ورود نمرات ترم اول
+                </a>
+
+                <a
+                    href="{% url 'teacher_grade_entry' assignment.pk 2 %}"
+                    class="btn btn-outline-primary"
+                >
+                    ورود نمرات ترم دوم
+                </a>
+            </div>
+        </div>
+    {% empty %}
+        <p>در سال تحصیلی فعال، هیچ درس یا کلاسی به شما اختصاص داده نشده است.</p>
+    {% endfor %}
+</div>
+{% endblock %}
