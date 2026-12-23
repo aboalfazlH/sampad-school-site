@@ -1,0 +1,47 @@
+{% extends "base/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <h2 class="mb-4">نمرات من</h2>
+
+    {% if grades %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>درس</th>
+                        <th>کلاس</th>
+                        <th>سال تحصیلی</th>
+                        <th>ترم</th>
+                        <th>نمره تکوینی</th>
+                        <th>نمره پایانی</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for grade in grades %}
+                        <tr>
+                            <td>{{ grade.subject.name }}</td>
+                            <td>{{ grade.enrollment.classroom.name }}</td>
+                            <td>{{ grade.enrollment.academic_year.title }}</td>
+                            <td>{{ grade.get_term_display }}</td>
+                            <td>
+                                {{ grade.formative_score|default:"-" }}
+                            </td>
+                            <td>
+                                {{ grade.final_score|default:"-" }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            هنوز نمره‌ای برای شما ثبت نشده است.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

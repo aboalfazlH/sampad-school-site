@@ -1,15 +1,32 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>سمپاد سیرجان | {% block title %} {% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+
+    {% block styles %}
+    
+    {% endblock styles %}
 </head>
 <body>
     {% include "base/header.html" %}
-    {% block content %}
-    
-    {% endblock content %}
+
+    <main>
+        {% block content %}
+
+        {% endblock content %}
+    </main>
+
     {% include "base/footer.html" %}
+
+    <script src="{% static 'js/app.js' %}"></script>
+    {% block scripts %}
+    
+    {% endblock scripts %}
 </body>
 </html>

@@ -1,0 +1,124 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}
+{% endblock title %}
+
+{% block meta %}
+{% endblock meta %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock styles %}
+
+{% block content %}
+<main class="contact-page">
+    <section class="contact-layout">
+        <aside class="contact-info">
+            <div class="info-heading">
+                <span class="info-kicker">در کنار شما هستیم</span>
+                <h1>راه‌های ارتباطی</h1>
+                <p>برای ارتباط با مدرسه، از راه‌های زیر استفاده کنید.</p>
+            </div>
+
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="info-icon" aria-hidden="true">📍</span>
+                    <div>
+                        <h2>نشانی مدرسه</h2>
+                        <p>نشانی مدرسه را اینجا وارد کنید.</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon" aria-hidden="true">☎️</span>
+                    <div>
+                        <h2>شماره تماس</h2>
+                        <a href="tel:02112345678" dir="ltr">۰۲۱-۱۲۳۴۵۶۷۸</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon" aria-hidden="true">🕒</span>
+                    <div>
+                        <h2>ساعات پاسخ‌گویی</h2>
+                        <p>شنبه تا پنجشنبه، ساعت ۷:۳۰ تا ۱۴:۰۰</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon" aria-hidden="true">✉️</span>
+                    <div>
+                        <h2>ارتباط با مدیریت</h2>
+                        <p>برای ارتباط با مدیریت از فرم روبه‌رو استفاده کنید.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-footer">
+                <span class="footer-dot"></span>
+                <span>پاسخ‌گوی شما در روزهای کاری هستیم.</span>
+            </div>
+        </aside>
+
+        <section class="contact-form-card">
+            <div class="form-heading">
+                <span class="form-kicker">پیام شما برای ما ارزشمند است</span>
+                <h2>ارسال پیام به مدرسه</h2>
+                <p>لطفاً اطلاعات زیر را تکمیل کنید تا پیام شما بررسی شود.</p>
+            </div>
+
+            <form id="contactForm" novalidate>
+                <div class="field">
+                    <label for="fullName">نام و نام خانوادگی</label>
+                    <input id="fullName" name="fullName" type="text" placeholder="نام خود را وارد کنید" autocomplete="name" required minlength="3">
+                    <small class="field-error" data-error="fullName"></small>
+                </div>
+
+                <div class="field">
+                    <label for="phone">شماره تماس</label>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="شماره تماس خود را وارد کنید" autocomplete="tel" required>
+                    <small class="field-error" data-error="phone"></small>
+                </div>
+
+                <div class="field">
+                    <label for="messageType">نوع پیام</label>
+                    <div class="select-wrap">
+                        <select id="messageType" name="messageType" required>
+                            <option value="">انتخاب کنید</option>
+                            <option value="پیشنهاد">پیشنهاد</option>
+                            <option value="انتقاد">انتقاد</option>
+                            <option value="شکایت">شکایت</option>
+                            <option value="درخواست">درخواست</option>
+                            <option value="سایر موارد">سایر موارد</option>
+                        </select>
+                    </div>
+                    <small class="field-error" data-error="messageType"></small>
+                </div>
+
+                <div class="field">
+                    <label for="message">متن پیام</label>
+                    <textarea id="message" name="message" rows="6" placeholder="پیام خود را بنویسید..." required minlength="10"></textarea>
+                    <div class="textarea-bottom">
+                        <small class="field-error" data-error="message"></small>
+                        <small class="character-count"><span id="charCount">۰</span> / ۱۰۰۰</small>
+                    </div>
+                </div>
+
+                <button class="submit-button" type="submit">
+                    <span>ارسال پیام</span>
+                    <span class="button-arrow" aria-hidden="true">←</span>
+                </button>
+                <p class="form-note">اطلاعات واردشده فقط برای پیگیری پیام شما استفاده می‌شود.</p>
+                <div class="success-message" id="successMessage" role="status" aria-live="polite" hidden>
+                    <span class="success-check">✓</span>
+                    <div>
+                        <strong>پیام شما آماده ثبت است.</strong>
+                        <p>این نسخه نمایشی است؛ برای ارسال و ذخیره واقعی پیام باید فرم به بک‌اند متصل شود.</p>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </section>
+</main>
+{% endblock content %}
+
+{% block scripts %}
+{% endblock scripts %}

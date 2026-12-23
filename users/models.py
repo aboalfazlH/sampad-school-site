@@ -1,9 +1,8 @@
+
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.validators import RegexValidator
-
-
 
 
 REGEXS = {
@@ -17,17 +16,28 @@ class User(AbstractUser):
         max_length=15,
         verbose_name="شماره تلفن",
         validators=[
-            RegexValidator(REGEXS["phone_number"])
+            RegexValidator(
+                regex=REGEXS["phone_number"],
+                message="شماره تلفن معتبر نیست."
+            )
         ],
+        blank=True,
+        null=True,
+        unique=True,
     )
 
     national_code = models.CharField(
         max_length=10,
-        unique=True,
         verbose_name="کد ملی",
         validators=[
-            RegexValidator(REGEXS["national_code"])
+            RegexValidator(
+                regex=REGEXS["national_code"],
+                message="کد ملی باید ۱۰ رقم باشد."
+            )
         ],
+        blank=True,
+        null=True,
+        unique=True,
     )
 
     display_name = models.CharField(
@@ -42,40 +52,44 @@ class User(AbstractUser):
         null=True,
     )
 
-    username = models.CharField(
-        max_length=150,
-        unique=True,
-        validators=[UnicodeUsernameValidator()],
-        verbose_name="نام کاربری",
-        blank=True,
-        null=True,
-        error_messages={
-            "unique": "یک کاربر با همین نام کاربری وجود دارد",
-        },
-    )
     must_change_password = models.BooleanField(
-    default=True,
-    verbose_name="نیاز به تغییر رمز عبور"
-)
+        default=False,
+        verbose_name="نیاز به تغییر رمز عبور"
+    )
 
     profile_completed = models.BooleanField(
-    default=False,
-    verbose_name="تکمیل پروفایل"
+        default=False,
+        verbose_name="پروفایل تکمیل شده"
+    )
+    
+    email = models.EmailField(
+        verbose_name="ایمیل",
+        blank=True,
+        null=True,
+        unique=True,
     )
 
     EMAIL_FIELD = "email"
-    USERNAME_FIELD = "national_code"
-    REQUIRED_FIELDS = ["email", "phone_number","username"]
+    USERNAME_FIELD = "username"
+    REQUIRED_FIELDS = ["email","phone_number",]
+
+    def save(self, *args, **kwargs):
+        if not self.email:
+            self.email = None
+        else:
+            self.email = self.email.strip().lower()
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return (
             self.display_name
             or self.get_full_name()
             or self.username
-            or self.national_code
         )
 
     def get_user_dashboard(self):
+
         if hasattr(self, "manager"):
             return "manager_dashboard"
 
@@ -94,7 +108,7 @@ class User(AbstractUser):
         if hasattr(self, "student"):
             return "student_dashboard"
 
-        return "home"
+        return "user_dashboard"
 
 class Student(models.Model):
 

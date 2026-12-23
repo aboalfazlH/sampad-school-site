@@ -1,0 +1,418 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}
+گالری تصاویر مدرسه
+{% endblock title %}
+
+{% block meta %}
+{% endblock meta %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+{% endblock styles %}
+
+{% block content %}
+
+<main class="gallery-page">
+
+    <section class="gallery-hero">
+        <span class="eyebrow">خاطرات مدرسه</span>
+        <h1>گالری تصاویر</h1>
+        <p>نگاهی به فعالیت‌ها، مراسم‌ها، اردوها و لحظه‌های به‌یادماندنی مدرسه.</p>
+    </section>
+
+    <section class="gallery-content">
+
+        <div class="category-row" aria-label="دسته‌بندی گالری">
+            <button class="category-btn active" type="button" data-filter="all">همه تصاویر</button>
+            <button class="category-btn" type="button" data-filter="ceremony">مراسم مدرسه</button>
+            <button class="category-btn" type="button" data-filter="trip">اردوهای دانش‌آموزی</button>
+            <button class="category-btn" type="button" data-filter="lab">فعالیت‌های آزمایشگاهی</button>
+            <button class="category-btn" type="button" data-filter="library">کتابخانه و امکانات</button>
+        </div>
+
+        <div class="gallery-toolbar">
+            <div>
+                <h2 id="galleryHeading">لحظه‌های ثبت‌شده</h2>
+                <span id="photoCount">۰ تصویر</span>
+            </div>
+
+            <label class="search-field">
+                <span>⌕</span>
+                <input
+                    id="gallerySearch"
+                    type="search"
+                    placeholder="جست‌وجو در تصاویر..."
+                    autocomplete="off"
+                >
+            </label>
+        </div>
+
+        <div class="photo-grid" id="photoGrid" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+            <span>🔎</span>
+            <h3>تصویری پیدا نشد</h3>
+            <p>عبارت جست‌وجو یا دسته‌بندی را تغییر بده.</p>
+        </div>
+
+        <button class="load-more" id="loadMore" type="button">
+            نمایش تصاویر بیشتر <span>↓</span>
+        </button>
+
+        <div class="gallery-note">
+            <span class="note-icon">📷</span>
+            <div>
+                <strong>ثبت خاطرات تازه</strong>
+                <p>
+                    تصاویر برنامه‌ها و فعالیت‌های مدرسه پس از بررسی و تأیید
+                    مسئولان در این گالری منتشر می‌شوند.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Lightbox -->
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+
+    <button
+        class="lightbox-close"
+        id="closeLightbox"
+        type="button"
+        aria-label="بستن">
+        ×
+    </button>
+
+    <button
+        class="lightbox-arrow prev"
+        id="prevPhoto"
+        type="button"
+        aria-label="تصویر قبلی">
+        ‹
+    </button>
+
+    <figure class="lightbox-figure">
+
+        <img id="lightboxImage" src="" alt="">
+
+        <figcaption>
+            <strong id="lightboxTitle"></strong>
+            <span id="lightboxMeta"></span>
+        </figcaption>
+
+    </figure>
+
+    <button
+        class="lightbox-arrow next"
+        id="nextPhoto"
+        type="button"
+        aria-label="تصویر بعدی">
+        ›
+    </button>
+
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+
+</div>
+{% endblock content %}
+
+
+{% block scripts %}
+
+{{ items_json|json_script:"gallery-data" }}
+
+<script>
+
+    // دریافت اطلاعات از Django
+    const photos = JSON.parse(
+        document.getElementById("gallery-data").textContent
+    );
+
+    console.log("تعداد کل تصاویر:", photos.length);
+    console.log("اطلاعات تصاویر:", photos);
+
+    const grid = document.getElementById("photoGrid"),
+        search = document.getElementById("gallerySearch"),
+        count = document.getElementById("photoCount"),
+        empty = document.getElementById("emptyState"),
+        loadMore = document.getElementById("loadMore");
+
+    const lightbox = document.getElementById("lightbox"),
+        lightboxImage = document.getElementById("lightboxImage");
+
+    let filter = "all",
+        visible = 8,
+        currentList = [],
+        currentIndex = 0;
+
+    const names = {
+        all: "لحظه‌های ثبت‌شده",
+        ceremony: "مراسم مدرسه",
+        trip: "اردوهای دانش‌آموزی",
+        lab: "فعالیت‌های آزمایشگاهی",
+        library: "کتابخانه و امکانات"
+    };
+
+    // فیلتر تصاویر
+    function getFiltered() {
+
+        const q = search.value.trim().toLocaleLowerCase("fa");
+
+        return photos.filter(p =>
+            (filter === "all" || p.cat === filter) &&
+            (
+                !q ||
+                [p.title, p.desc, p.label, p.date]
+                    .join(" ")
+                    .toLocaleLowerCase("fa")
+                    .includes(q)
+            )
+        );
+
+    }
+
+    // رندر گالری
+    function render() {
+
+        const list = getFiltered();
+
+        currentList = list;
+
+        const shown = list.slice(0, visible);
+
+        document.getElementById("galleryHeading").textContent =
+            names[filter];
+
+        // تعداد کل تصاویر فیلترشده
+        count.textContent = `${toFa(list.length)} تصویر`;
+
+        grid.innerHTML = shown.map(p => `
+            <article class="photo-card"
+                tabindex="0"
+                role="button"
+                aria-label="نمایش ${p.title}"
+                data-id="${p.id}">
+
+                <div class="photo-image">
+
+                    <div class="photo-placeholder">
+                        ${p.icon || "📷"}
+                    </div>
+
+                    <img
+                        src="${p.src}"
+                        alt="${p.title}"
+                        loading="lazy"
+                        onerror="this.style.display='none'"
+                    >
+
+                    <span class="view-icon">⌕</span>
+
+                </div>
+
+                <div class="photo-info">
+
+                    <div class="photo-meta">
+                        <span class="photo-category">${p.label}</span>
+                        <span class="photo-date">${p.date}</span>
+                    </div>
+
+                    <h3>${p.title}</h3>
+                    <p>${p.desc}</p>
+
+                </div>
+
+            </article>
+        `).join("");
+
+        empty.hidden = list.length !== 0;
+
+        grid.hidden = list.length === 0;
+
+        loadMore.hidden = shown.length >= list.length;
+
+    }
+
+    // تبدیل اعداد به فارسی
+    function toFa(n) {
+
+        return String(n).replace(
+            /\d/g,
+            d => "۰۱۲۳۴۵۶۷۸۹"[d]
+        );
+
+    }
+
+    // فیلتر دسته‌بندی
+    document.querySelectorAll(".category-btn").forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+            document.querySelectorAll(".category-btn")
+                .forEach(b => b.classList.remove("active"));
+
+            btn.classList.add("active");
+
+            filter = btn.dataset.filter;
+
+            visible = 8;
+
+            render();
+
+        });
+
+    });
+
+    // جست‌وجو
+    search.addEventListener("input", () => {
+
+        visible = 8;
+
+        render();
+
+    });
+
+    // باز کردن تصویر
+    function openPhoto(id) {
+
+        currentIndex = currentList.findIndex(
+            p => p.id === id
+        );
+
+        if (currentIndex < 0) return;
+
+        showPhoto();
+
+        lightbox.classList.add("open");
+
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+    // نمایش تصویر
+    function showPhoto() {
+
+        const p = currentList[currentIndex];
+
+        if (!p) return;
+
+        lightboxImage.src = p.src;
+
+        lightboxImage.alt = p.title;
+
+        document.getElementById("lightboxTitle").textContent =
+            p.title;
+
+        document.getElementById("lightboxMeta").textContent =
+            `${p.label} | ${p.date}`;
+
+        document.getElementById("lightboxCounter").textContent =
+            `${toFa(currentIndex + 1)} از ${toFa(currentList.length)}`;
+
+    }
+
+    // بستن تصویر
+    function closePhoto() {
+
+        lightbox.classList.remove("open");
+
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+    }
+
+    // جابه‌جایی بین تصاویر
+    function movePhoto(dir) {
+
+        if (!currentList.length) return;
+
+        currentIndex =
+            (currentIndex + dir + currentList.length) %
+            currentList.length;
+
+        showPhoto();
+
+    }
+
+    // کلیک روی کارت‌ها
+    grid.addEventListener("click", e => {
+
+        const card = e.target.closest(".photo-card");
+
+        if (card) {
+            openPhoto(Number(card.dataset.id));
+        }
+
+    });
+
+    // پشتیبانی از کیبورد
+    grid.addEventListener("keydown", e => {
+
+        if (
+            (e.key === "Enter" || e.key === " ") &&
+            e.target.classList.contains("photo-card")
+        ) {
+
+            e.preventDefault();
+
+            openPhoto(Number(e.target.dataset.id));
+
+        }
+
+    });
+
+    // نمایش تصاویر بیشتر
+    loadMore.addEventListener("click", () => {
+
+        visible += 8;
+
+        render();
+
+    });
+
+    // دکمه‌های لایت‌باکس
+    document.getElementById("closeLightbox")
+        .addEventListener("click", closePhoto);
+
+    document.getElementById("prevPhoto")
+        .addEventListener("click", () => movePhoto(-1));
+
+    document.getElementById("nextPhoto")
+        .addEventListener("click", () => movePhoto(1));
+
+    // کلیک بیرون تصویر
+    lightbox.addEventListener("click", e => {
+
+        if (e.target === lightbox) {
+            closePhoto();
+        }
+
+    });
+
+    // کلیدهای میانبر
+    document.addEventListener("keydown", e => {
+
+        if (!lightbox.classList.contains("open")) return;
+
+        if (e.key === "Escape") closePhoto();
+
+        if (e.key === "ArrowLeft") movePhoto(1);
+
+        if (e.key === "ArrowRight") movePhoto(-1);
+
+    });
+
+    // اجرای اولیه
+    render();
+
+</script>
+
+{% endblock scripts %}

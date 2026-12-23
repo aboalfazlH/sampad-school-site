@@ -1,1 +1,49 @@
-<header>سیرجان</header>
+{% load static %}
+<div class="top-bar">
+    <div class="container top-content">
+        <span>به وب‌سایت رسمی مدرسه تیزهوشان سیرجان خوش آمدید</span>
+        <div>
+            <span>شنبه تا پنجشنبه | ۷:۳۰ تا ۱۴:۰۰</span>
+            <span>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</span>
+        </div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container header-content">
+
+        <a href="{% url 'core:home' %}" class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="لوگوی مدرسه">
+            <div>
+                <strong>مدرسه تیزهوشان سیرجان</strong>
+                <small>آ ینده‌ای روشن، با دانشی برتر</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navbar" id="navbar">
+            <a href="./home.html" class="active">خانه</a>
+            <a href="{% url 'core:about' %}">معرفی مدرسه</a>
+            <a href="../NEWS_PAGE/News.html">اخبار و اطلاعیه‌ها</a>
+            <a href="../LEARNING_PAGE/Learning.html">بخش آموزشی</a>
+            <a href="../CADR_PAGE/Teachers.html">دبیران</a>
+            <a href="../ACHIEVEMENTS_PAGE/Achievements.html">افتخارات</a>
+            <a href="../GALLERY_PAGE/Gallery.html">گالری</a>
+            <a href="{% url 'core:contact' %}">ارتباط با ما</a>
+            <a href="../student-dashboard/student.html">داشبورد</a>
+        {% if user.is_anonymous %}
+            <div class="mobile-login">
+                <a href="{% url 'users:login' %}" class="login-button">ورود به سامانه</a>
+            </div>
+        {% endif %}
+        </nav>
+        {% if user.is_anonymous %}
+        <a href="{% url 'users:login' %}" class="login-button desktop-login">ورود به سامانه</a>
+        {% endif %}
+    </div>
+</header>

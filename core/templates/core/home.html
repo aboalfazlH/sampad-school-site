@@ -12,6 +12,450 @@
 {% endblock styles %}
 
 {% block content %}
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <span class="hero-label">به دنیای یادگیری خوش آمدید</span>
+
+            <h1>
+                هر نیاز کشور
+                <span>یک سمپادی آماده اثر گذاری</span>
+            </h1>
+
+            <p>
+                محیطی پویا برای یادگیری، خلاقیت، رشد استعدادها و ساختن آینده‌ای روشن برای دانش‌آموزان پایه‌های هفتم، هشتم و نهم.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#education" class="btn btn-primary">شروع یادگیری</a>
+                <a href="#about" class="btn btn-outline">آشنایی با مدرسه</a>
+            </div>
+
+            <div class="hero-points">
+                <span>✓ آموزش هدفمند</span>
+                <span>✓ پرورش خلاقیت</span>
+                <span>✓ پیشرفت فردی</span>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="{% static 'images/school.png' %}" alt="تصویر مدرسه">
+            <div class="hero-image-card">
+                <strong>مدرسه‌ای برای همه</strong>
+                <span>یادگیری، تلاش و پیشرفت</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-access">
+    <div class="container">
+        <div class="section-heading">
+            <span>دسترسی سریع</span>
+            <h2>چه چیزی نیاز دارید؟</h2>
+        </div>
+
+        <div class="quick-grid">
+
+            <a href="#" class="quick-card">
+                <img src="{% static 'images/icons/login.png' %}" alt="آیکون ورود">
+                <h3>ورود دانش‌آموز</h3>
+                <p>مشاهده تکالیف، نمرات و برنامه‌ها</p>
+            </a>
+
+            <a href="#" class="quick-card">
+                <img src="{% static 'images/icons/calendar.png' %}" alt="آیکون تقویم">
+                <h3>برنامه هفتگی</h3>
+                <p>مشاهده برنامه کلاس‌ها</p>
+            </a>
+
+            <a href="#" class="quick-card">
+                <img src="{% static 'images/icons/book.png' %}" alt="آیکون کتاب">
+                <h3>منابع آموزشی</h3>
+                <p>دریافت جزوه و نمونه سؤال</p>
+            </a>
+
+            <a href="#" class="quick-card">
+                <img src="{% static 'images/icons/cup.png' %}" alt="آیکون جام">
+                <h3>افتخارات</h3>
+                <p>مشاهده موفقیت دانش‌آموزان</p>
+            </a>
+
+            <a href="#" class="quick-card">
+                <img src="{% static 'images/icons/lamp.png' %}" alt="آیکون ایده">
+                <h3>باشگاه خلاقیت</h3>
+                <p>شرکت در چالش‌ها و مسابقات</p>
+            </a>
+
+            <a href="#" class="quick-card">
+                <img src="{% static 'images/icons/call.png' %}" alt="آیکون ارتباط">
+                <h3>ارتباط با مدرسه</h3>
+                <p>ارسال پیشنهاد و انتقاد</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<section class="section about-section">
+    <div class="container about-grid">
+
+        <div class="about-image">
+            <img src="{% static 'images/school.png' %}" alt="فضای مدرسه">
+            <div class="about-badge">
+                <strong>مدرسه من</strong>
+                <span>محیطی برای رشد و شکوفایی</span>
+            </div>
+        </div>
+
+        <div id="about" class="about-text">
+            <span class="section-label">درباره ما</span>
+            <h2>مدرسه‌ای برای ساختن آینده‌ای بهتر</h2>
+
+            <p>
+                مدرسه من فضایی آموزشی و پرورشی برای رشد علمی، اخلاقی، اجتماعی و خلاقیت دانش‌آموزان است. ما تلاش می‌کنیم با همکاری دبیران، خانواده‌ها و دانش‌آموزان، محیطی امن و پویا ایجاد کنیم.
+            </p>
+
+            <div class="about-list">
+                <div>✓ آموزش باکیفیت و هدفمند</div>
+                <div>✓ توجه به استعدادهای فردی</div>
+                <div>✓ تقویت مسئولیت‌پذیری و خلاقیت</div>
+                <div>✓ همکاری مستمر با خانواده‌ها</div>
+            </div>
+
+            <a href="{% url 'core:about' %}" class="btn btn-primary">درباره ی مدرسه بیشتر بدانید</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container stats-grid">
+
+        <div class="stat-item">
+            <strong>۶</strong>
+            <span>کلاس آموزشی</span>
+        </div>
+
+        <div class="stat-item">
+            <strong>۳</strong>
+            <span>پایه تحصیلی</span>
+        </div>
+
+        <div class="stat-item">
+            <strong>۲</strong>
+            <span>کلاس در هر پایه</span>
+        </div>
+
+        <div class="stat-item">
+            <strong>∞</strong>
+            <span>فرصت برای پیشرفت</span>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="news">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>تازه‌های مدرسه</span>
+            <h2>اخبار و اطلاعیه‌ها</h2>
+            <p>از آخرین رویدادها، برنامه‌ها و اطلاعیه‌های مدرسه باخبر شوید.</p>
+        </div>
+
+        <div class="news-categories">
+            <a href="#news-1">همه اخبار</a>
+            <a href="#news-1">آموزشی</a>
+            <a href="#news-1">فرهنگی</a>
+            <a href="#news-1">ورزشی</a>
+            <a href="#news-1">مدیریت</a>
+            <a href="#news-1">اردوها و جشنواره‌ها</a>
+            <a href="#news-1">مسابقات</a>
+            <a href="#news-1">جشن‌ها</a>
+        </div>
+
+        <div class="news-grid" id="news-1">
+
+            <article class="news-card">
+                <img src="../img/download (2).jpg" alt="خبر آموزشی">
+                <div class="news-content">
+                    <span class="news-category">آموزشی</span>
+                    <small>۱۴۰۵/۰۸/۱۰</small>
+                    <h3>برگزاری آزمون‌های دوره‌ای پایه‌های هفتم تا نهم</h3>
+                    <p>برنامه آزمون‌های دوره‌ای در سامانه مدرسه قرار می‌گیرد.</p>
+                    <a href="#">ادامه مطلب ←</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img src="../img/download (3).jpg" alt="خبر فرهنگی">
+                <div class="news-content">
+                    <span class="news-category">فرهنگی</span>
+                    <small>۱۴۰۵/۰۸/۱۲</small>
+                    <h3>برگزاری جشنواره آثار و توانمندی‌های دانش‌آموزی</h3>
+                    <p>دانش‌آموزان می‌توانند آثار خود را برای شرکت در جشنواره ارسال کنند.</p>
+                    <a href="#">ادامه مطلب ←</a>
+                </div>
+            </article>
+
+            <article class="news-card">
+                <img src="../img/images.jpg" alt="خبر ورزشی">
+                <div class="news-content">
+                    <span class="news-category">ورزشی</span>
+                    <small>۱۴۰۵/۰۸/۱۵</small>
+                    <h3>مسابقات ورزشی بین کلاس‌های مدرسه</h3>
+                    <p>رقابت‌های دوستانه ورزشی با حضور دانش‌آموزان برگزار می‌شود.</p>
+                    <a href="#">ادامه مطلب ←</a>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="center-button">
+            <a href="#" class="btn btn-outline">مشاهده همه اخبار</a>
+        </div>
+    </div>
+</section>
+
+<section class="section education-section" id="education">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>یادگیری هوشمند</span>
+            <h2>سامانه آموزشی پایه‌های تحصیلی</h2>
+            <p>منابع آموزشی و تمرین‌های تکمیلی برای پایه‌های هفتم، هشتم و نهم.</p>
+        </div>
+
+        <div class="grade-grid">
+
+            <div class="grade-card">
+                <div class="grade-number">۰۷</div>
+                <h3>پایه هفتم</h3>
+                <p>آغاز مسیر دوره متوسطه اول</p>
+                <ul>
+                    <li>فارسی و نگارش</li>
+                    <li>ریاضی و علوم تجربی</li>
+                    <li>مطالعات اجتماعی</li>
+                    <li>عربی و زبان انگلیسی</li>
+                    <li>قرآن و پیام‌های آسمان</li>
+                    <li>فرهنگ و هنر، کار و فناوری</li>
+                    <li>تفکر و سبک زندگی</li>
+                </ul>
+                <a href="#">مشاهده منابع پایه هفتم ←</a>
+            </div>
+
+            <div class="grade-card">
+                <div class="grade-number">۰۸</div>
+                <h3>پایه هشتم</h3>
+                <p>تقویت مهارت‌ها و دانش پایه</p>
+                <ul>
+                    <li>فارسی و نگارش</li>
+                    <li>ریاضی و علوم تجربی</li>
+                    <li>مطالعات اجتماعی</li>
+                    <li>عربی و زبان انگلیسی</li>
+                    <li>قرآن و پیام‌های آسمان</li>
+                    <li>فرهنگ و هنر، کار و فناوری</li>
+                    <li>تفکر و سبک زندگی</li>
+                </ul>
+                <a href="#">مشاهده منابع پایه هشتم ←</a>
+            </div>
+
+            <div class="grade-card">
+                <div class="grade-number">۰۹</div>
+                <h3>پایه نهم</h3>
+                <p>آمادگی برای انتخاب مسیر آینده</p>
+                <ul>
+                    <li>فارسی و نگارش</li>
+                    <li>ریاضی و علوم تجربی</li>
+                    <li>مطالعات اجتماعی</li>
+                    <li>عربی و زبان انگلیسی</li>
+                    <li>قرآن و پیام‌های آسمان</li>
+                    <li>فرهنگ و هنر، کار و فناوری</li>
+                    <li>آمادگی دفاعی</li>
+                </ul>
+                <a href="#">مشاهده منابع پایه نهم ←</a>
+            </div>
+
+        </div>
+
+        <div class="resource-features">
+            <div>📘 جزوه‌های آموزشی PDF</div>
+            <div>📝 نمونه سؤال و تمرین تکمیلی</div>
+            <div>🎬 ویدئوهای آموزشی</div>
+            <div>💻 آزمون‌های آنلاین کوتاه</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section teachers-section" id="teachers">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>همراهان مسیر یادگیری</span>
+            <h2>معرفی دبیران و کادر آموزشی</h2>
+            <p>آشنایی با مدیر، معاونان، دبیران و مشاور مدرسه.</p>
+        </div>
+
+        <div class="teachers-grid">
+
+            <div class="teacher-card">
+                <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
+                <h3>نام و نام خانوادگی</h3>
+                <span>دبیر ریاضی</span>
+                <p>آموزش مفهومی و تقویت مهارت حل مسئله</p>
+                <a href="#">مشاهده معرفی ←</a>
+            </div>
+
+            <div class="teacher-card">
+                <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
+                <h3>نام و نام خانوادگی</h3>
+                <span>دبیر علوم تجربی</span>
+                <p>آموزش علمی همراه با فعالیت‌های عملی</p>
+                <a href="#">مشاهده معرفی ←</a>
+            </div>
+
+            <div class="teacher-card">
+                <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
+                <h3>نام و نام خانوادگی</h3>
+                <span>مشاور مدرسه</span>
+                <p>راهنمایی تحصیلی و پشتیبانی دانش‌آموزان</p>
+                <a href="#">مشاهده معرفی ←</a>
+            </div>
+
+        </div>
+
+        <div class="center-button">
+            <a href="#">مشاهده مدیر، معاونان و تمام دبیران</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section honors-section" id="honors">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>تلاش، پیشرفت، افتخار</span>
+            <h2>افتخارات دانش‌آموزان</h2>
+            <p>هر موفقیت، نتیجه تلاش و پشتکار است.</p>
+        </div>
+
+        <div class="honors-grid">
+            <div class="honor-card">
+                <img src="{% static 'images/icons/cup.png' %}" alt="جام">
+                <h3>برترین‌های علمی</h3>
+                <p>معرفی دانش‌آموزان موفق در زمینه‌های علمی و درسی.</p>
+            </div>
+
+            <div class="honor-card">
+                <img src="{% static 'images/icons/medal.png' %}" alt="مدال">
+                <h3>افتخارات ورزشی</h3>
+                <p>معرفی رتبه‌ها و موفقیت‌های ورزشی دانش‌آموزان.</p>
+            </div>
+
+            <div class="honor-card">
+                <img src="{% static 'images/icons/paint.png' %}" alt="هنر">
+                <h3>آثار برتر هنری</h3>
+                <p>نمایش آثار خلاقانه و هنری دانش‌آموزان.</p>
+            </div>
+
+            <div class="honor-card">
+                <img src="{% static 'images/icons/lamp.png' %}" alt="پروژه">
+                <h3>پروژه‌های خلاقانه</h3>
+                <p>معرفی ایده‌ها و دستاوردهای نوآورانه.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="gallery">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>خاطرات مدرسه</span>
+            <h2>گالری تصاویر</h2>
+            <p>نگاهی به فعالیت‌ها، مراسم‌ها و امکانات مدرسه.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <a href="#"><img src="images/gallery-1.jpg" alt="مراسم مدرسه"><span>مراسم‌های مدرسه</span></a>
+            <a href="#"><img src="images/gallery-2.jpg" alt="اردوی مدرسه"><span>اردوهای دانش‌آموزی</span></a>
+            <a href="#"><img src="images/gallery-3.jpg" alt="آزمایشگاه"><span>فعالیت‌های آزمایشگاهی</span></a>
+            <a href="#"><img src="images/gallery-4.jpg" alt="کتابخانه"><span>کتابخانه و امکانات</span></a>
+        </div>
+
+        <div class="center-button">
+            <a href="#" class="btn btn-outline">مشاهده گالری کامل</a>
+        </div>
+
+    </div>
+</section>
+
+<section class="section contact-section" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>در کنار شما هستیم</span>
+            <h2>ارتباط با مدرسه</h2>
+            <p>پیشنهادها و دیدگاه‌های شما به بهتر شدن مدرسه کمک می‌کند.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+                <div>
+                    <strong>📍 نشانی مدرسه</strong>
+                    <p>نشانی مدرسه را اینجا وارد کنید.</p>
+                </div>
+
+                <div>
+                    <strong>☎️ شماره تماس</strong>
+                    <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+                </div>
+
+                <div>
+                    <strong>🕒 ساعات پاسخ‌گویی</strong>
+                    <p>شنبه تا پنجشنبه، ساعت ۷:۳۰ تا ۱۴:۰۰</p>
+                </div>
+
+                <div>
+                    <strong>✉️ ارتباط با مدیریت</strong>
+                    <p>برای ارتباط با مدیریت از فرم روبه‌رو استفاده کنید.</p>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <h3>ارسال پیام به مدرسه</h3>
+
+                <label for="name">نام و نام خانوادگی</label>
+                <input type="text" id="name" placeholder="نام خود را وارد کنید" required>
+
+                <label for="phone">شماره تماس</label>
+                <input type="tel" id="phone" placeholder="شماره تماس خود را وارد کنید" required>
+
+                <label for="subject">نوع پیام</label>
+                <select id="subject" required>
+                    <option value="">انتخاب کنید</option>
+                    <option>پیشنهاد</option>
+                    <option>انتقاد</option>
+                    <option>شکایت</option>
+                    <option>درخواست ارتباط با مدیریت</option>
+                </select>
+
+                <label for="message">متن پیام</label>
+                <textarea id="message" rows="5" placeholder="پیام خود را بنویسید..." required></textarea>
+
+                <button type="submit" class="btn btn-primary">ارسال پیام</button>
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+            </form>
+
+        </div>
+
+    </div>
+</section>
 {% endblock content %}
 
 {% block scripts %}

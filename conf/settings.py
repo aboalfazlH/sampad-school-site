@@ -1,6 +1,7 @@
 from pathlib import Path
 from dotenv import load_dotenv
 import os
+from django.urls import reverse_lazy
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -103,6 +104,13 @@ MAILERS = {
 
 AUTH_USER_MODEL = "users.User"
 
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "post_login"
-LOGOUT_REDIRECT_URL = "login"
+LOGIN_URL = reverse_lazy("users:login")
+LOGIN_REDIRECT_URL = reverse_lazy("users:post_login")
+LOGOUT_REDIRECT_URL = reverse_lazy("users:login")
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+
+    "users.backends.SchoolAuthenticationBackend",
+    "users.backends.PublicAuthenticationBackend",
+]

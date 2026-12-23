@@ -9,9 +9,65 @@
 {% endblock meta %}
 
 {% block styles %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
 {% endblock styles %}
 
 {% block content %}
+<main class="about-page">
+    <section class="about-hero">
+        <div class="hero-copy">
+            <span class="eyebrow">درباره ما</span>
+            <h1>مدرسه‌ای برای ساختن آینده‌ای بهتر</h1>
+            <p class="hero-description">
+                مدرسه ما فضایی آموزشی و پرورشی برای رشد علمی، اخلاقی، اجتماعی و خلاقیت دانش‌آموزان است. ما تلاش می‌کنیم با همکاری دبیران، خانواده‌ها و دانش‌آموزان، محیطی امن و پویا ایجاد کنیم.
+            </p>
+
+            <div class="promise-list">
+                <div class="promise"><span>✓</span> آموزش باکیفیت و هدفمند</div>
+                <div class="promise"><span>✓</span> توجه به استعدادهای فردی</div>
+                <div class="promise"><span>✓</span> تقویت مسئولیت‌پذیری و خلاقیت</div>
+                <div class="promise"><span>✓</span> همکاری مستمر با خانواده‌ها</div>
+            </div>
+
+            <a class="primary-link" href="#our-values">محیطی باکیفیت برای آینده سازان</a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="building-frame">
+                <img src="{% static 'images/school.png' %}" alt="نمای ساختمان مدرسه">
+            </div>
+            <div class="floating-note">
+                <span class="note-mark">✦</span>
+                <div>
+                    <strong>مدرسه من</strong>
+                    <small>محیطی برای رشد و شکوفایی</small>
+                </div>
+            </div>
+            <span class="visual-decoration decoration-one"></span>
+            <span class="visual-decoration decoration-two"></span>
+        </div>
+    </section>
+
+    <section class="stats-band" aria-label="آمار مدرسه">
+        <div class="stat-item">
+            <strong class="stat-number" data-target="6">۶</strong>
+            <span>کلاس آموزشی</span>
+        </div>
+        <div class="stat-item">
+            <strong class="stat-number" data-target="3">۳</strong>
+            <span>پایه تحصیلی</span>
+        </div>
+        <div class="stat-item">
+            <strong class="stat-number" data-target="2">۲</strong>
+            <span>کلاس در هر پایه</span>
+        </div>
+        <div class="stat-item">
+            <strong class="stat-number infinity">∞</strong>
+            <span>فرصت برای پیشرفت</span>
+        </div>
+    </section>
+
+</main>
 {% endblock content %}
 
 {% block scripts %}

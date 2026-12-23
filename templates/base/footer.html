@@ -1,1 +1,45 @@
-<footer>سمپاد</footer>
+{% load static %}
+
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div class="footer-about">
+            <a href="{% url 'core:home' %}" class="footer-logo">
+                <img src="{% static 'images/logo.png' %}" alt="لوگوی مدرسه">
+                <strong>مدرسه من</strong>
+            </a>
+            <p>
+                مدرسه‌ای برای یادگیری، پرورش استعدادها و ساختن آینده‌ای روشن.
+            </p>
+        </div>
+
+        <div>
+            <h3>دسترسی سریع</h3>
+            <a href="#about">معرفی مدرسه</a>
+            <a href="#news">اخبار و اطلاعیه‌ها</a>
+            <a href="#education">منابع آموزشی</a>
+            <a href="#schedule">برنامه‌ها و امتحانات</a>
+        </div>
+
+        <div>
+            <h3>بخش‌های مدرسه</h3>
+            <a href="#teachers">دبیران</a>
+            <a href="#honors">افتخارات</a>
+            <a href="#gallery">گالری تصاویر</a>
+            <a href="#club">باشگاه خلاقیت</a>
+        </div>
+
+        <div>
+            <h3>ارتباط با ما</h3>
+            <p>تلفن: ۰۲۱-۱۲۳۴۵۶۷۸</p>
+            <p>نشانی: نشانی مدرسه</p>
+            <p>ساعات پاسخ‌گویی: ۷:۳۰ تا ۱۴:۰۰</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>تمام حقوق این وب‌سایت متعلق به مدرسه من است.</p>
+        <p>طراحی و توسعه با همکاری تیم فنی مدرسه</p>
+    </div>
+</footer>

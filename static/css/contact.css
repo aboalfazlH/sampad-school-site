@@ -1,0 +1,366 @@
+.contact-page {
+    width: min(1320px, calc(100% - 64px));
+    margin: 0 auto;
+    padding: 34px 0 55px
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(350px, .82fr);
+    gap: 30px;
+    align-items: stretch;
+    direction: rtl
+}
+
+.contact-info {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 22px;
+    padding: 38px 40px 30px;
+    min-height: 675px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 35px #102c5010
+}
+
+.info-kicker,
+.form-kicker {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px
+}
+
+.info-heading h1 {
+    font-size: 23px;
+    margin: 0 0 9px;
+    font-weight: 800
+}
+
+.info-heading>p {
+    font-size: 13px;
+    line-height: 2;
+    color: #d2dce7;
+    margin: 0
+}
+
+.info-list {
+    display: grid;
+    gap: 34px;
+    margin-top: 42px
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px
+}
+
+.info-icon {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    border-radius: 12px;
+    background: #ffffff14;
+    display: grid;
+    place-items: center;
+    font-size: 17px
+}
+
+.info-item h2 {
+    font-size: 15px;
+    color: var(--gold);
+    margin: 0 0 8px;
+    font-weight: 800
+}
+
+.info-item p,
+.info-item a {
+    font-size: 13px;
+    line-height: 2;
+    color: #e5edf5;
+    margin: 0;
+    text-decoration: none
+}
+
+.info-item a:hover {
+    color: #fff;
+    text-decoration: underline
+}
+
+.info-footer {
+    margin-top: auto;
+    padding-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #c8d5e2;
+    font-size: 11px;
+    border-top: 1px solid #ffffff20
+}
+
+.footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #70c6a1;
+    box-shadow: 0 0 0 4px #70c6a120
+}
+
+.contact-form-card {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 36px 34px 28px;
+    background: #fff;
+    box-shadow: 0 5px 25px #102c5005
+}
+
+.form-heading {
+    margin-bottom: 27px
+}
+
+.form-heading h2 {
+    font-size: 21px;
+    color: var(--navy);
+    margin: 0 0 7px;
+    font-weight: 800
+}
+
+.form-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 2;
+    margin: 0
+}
+
+#contactForm {
+    display: grid;
+    gap: 15px
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.field label {
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 700
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1px solid #e8edf1;
+    border-radius: 11px;
+    background: var(--field);
+    padding: 0 15px;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s, background .2s
+}
+
+.field input,
+.field select {
+    height: 51px
+}
+
+.field textarea {
+    padding: 14px 15px;
+    resize: vertical;
+    min-height: 142px;
+    line-height: 2
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #a2aab3
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: #9eb3c9;
+    background: #fff;
+    box-shadow: 0 0 0 3px #1d477510
+}
+
+.select-wrap {
+    position: relative
+}
+
+.select-wrap:after {
+    content: "⌄";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-58%);
+    color: #526579;
+    pointer-events: none;
+    font-size: 18px
+}
+
+.field select {
+    appearance: none;
+    cursor: pointer
+}
+
+.textarea-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 16px
+}
+
+.field-error {
+    font-size: 11px;
+    color: #c45151;
+    min-height: 0
+}
+
+.field-error:empty {
+    display: none
+}
+
+.character-count {
+    font-size: 10px;
+    color: #9aa4ae;
+    white-space: nowrap
+}
+
+.submit-button {
+    height: 51px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--gold);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: background .2s, transform .2s, box-shadow .2s
+}
+
+.submit-button:hover {
+    background: #c98227;
+    box-shadow: 0 8px 18px #d9903230;
+    transform: translateY(-1px)
+}
+
+.button-arrow {
+    font-size: 19px;
+    line-height: 1
+}
+
+.form-note {
+    font-size: 10px;
+    color: #9aa4ae;
+    text-align: center;
+    margin: 0
+}
+
+.success-message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+    border: 1px solid #cfe9dc;
+    background: #f2fbf6;
+    border-radius: 12px;
+    color: #28684a
+}
+
+.success-check {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-radius: 50%;
+    background: #d9f2e5;
+    display: grid;
+    place-items: center;
+    font-weight: 800
+}
+
+.success-message strong {
+    font-size: 12px
+}
+
+.success-message p {
+    font-size: 11px;
+    line-height: 1.9;
+    margin: 4px 0 0;
+    color: #54806a
+}
+
+[hidden] {
+    display: none!important
+}
+
+@media(max-width:900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 20px
+    }
+    .contact-info {
+        min-height: auto;
+        order: 2
+    }
+    .contact-form-card {
+        order: 1
+    }
+    .info-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+        margin-top: 30px
+    }
+    .info-footer {
+        margin-top: 30px
+    }
+}
+
+@media(max-width:560px) {
+    .contact-page {
+        width: calc(100% - 28px);
+        padding: 18px 0 30px
+    }
+    .contact-layout {
+        gap: 16px
+    }
+    .contact-form-card {
+        padding: 26px 19px 22px;
+        border-radius: 17px
+    }
+    .contact-info {
+        padding: 27px 21px 23px;
+        border-radius: 17px
+    }
+    .form-heading h2 {
+        font-size: 19px
+    }
+    .info-heading h1 {
+        font-size: 21px
+    }
+    .info-list {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-top: 27px
+    }
+    .field input,
+    .field select {
+        height: 48px
+    }
+    .field textarea {
+        min-height: 125px
+    }
+    .submit-button {
+        height: 49px
+    }
+}

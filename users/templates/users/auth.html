@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به سامانه | مدرسه من</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #102c50;
+            --primary-light: #1d4775;
+            --secondary: #D99032;
+            --background: #f6f8fc;
+            --text: #24344b;
+            --muted: #718096;
+            --border: #e7edf4;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            box-shadow: 0 20px 60px rgba(16, 44, 80, .1);
+        }
+
+        /* Side section */
+
+        .login-side {
+            background: linear-gradient(145deg, #102c50, #1d4775);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-side::before,
+        .login-side::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 50%;
+        }
+
+        .login-side::before {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+        }
+
+        .login-side::after {
+            width: 220px;
+            height: 220px;
+            bottom: -80px;
+            right: -80px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .brand p {
+            color: #c4d3e6;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .side-message {
+            position: relative;
+            z-index: 1;
+        }
+
+        .side-message h2 {
+            font-size: 25px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .side-message p {
+            color: #c4d3e6;
+            line-height: 2.2;
+            font-size: 13px;
+        }
+
+        .side-footer {
+            position: relative;
+            z-index: 1;
+            color: #a9bdd5;
+            font-size: 11px;
+        }
+
+        /* Main section */
+
+        .login-main {
+            padding: 45px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .section {
+            display: none;
+            animation: appear .35s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            color: var(--primary);
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* Selection cards */
+
+        .choice-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: .3s;
+            text-align: right;
+            font-family: inherit;
+        }
+
+        .choice-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 44, 80, .07);
+        }
+
+        .choice-icon {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
+            background: #edf3fa;
+            color: var(--primary);
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .choice-card h3 {
+            color: var(--primary);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .choice-card p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .choice-arrow {
+            margin-right: auto;
+            color: var(--secondary);
+            font-size: 22px;
+        }
+
+        /* Forms */
+
+        .back-button {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            cursor: pointer;
+            margin-bottom: 22px;
+            font-size: 12px;
+        }
+
+        .back-button:hover {
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 48px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 0 14px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            background: #fbfcfe;
+            transition: .3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(217, 144, 50, .1);
+        }
+
+        .submit-button {
+            width: 100%;
+            height: 49px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: .3s;
+        }
+
+        .submit-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .switch-text {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 22px;
+        }
+
+        .switch-text button {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .notice {
+            background: #fff8ed;
+            border: 1px solid #f5dfbd;
+            color: #95601c;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 11px;
+            line-height: 2;
+            margin-top: 18px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 18px;
+            border: 1px solid transparent;
+        }
+
+        .alert-success {
+            background: #edf9f0;
+            border-color: #c7ebcf;
+            color: #26753b;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            border-color: #f1caca;
+            color: #b83232;
+        }
+
+        .alert-warning {
+            background: #fff8ed;
+            border-color: #f5dfbd;
+            color: #95601c;
+        }
+
+        .alert-info {
+            background: #edf5ff;
+            border-color: #cbdff7;
+            color: #245b91;
+        }
+
+        @media(max-width: 800px) {
+            .login-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .login-side {
+                min-height: 220px;
+                padding: 30px;
+            }
+
+            .side-message {
+                display: none;
+            }
+
+            .side-footer {
+                margin-top: 25px;
+            }
+
+            .login-main {
+                padding: 35px 25px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .login-side {
+                padding: 25px;
+            }
+
+            .login-main {
+                padding: 30px 18px;
+            }
+
+            .section-title h2 {
+                font-size: 20px;
+            }
+        }
+
+        .alert {
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            border: 1px solid #f1caca;
+            color: #b83232;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-wrapper">
+
+        <aside class="login-side">
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <h1>مدرسه من</h1>
+                <p>سامانه هوشمند آموزشی و ارتباطی مدرسه</p>
+            </div>
+
+            <div class="side-message">
+                <h2>به دنیای یادگیری خوش آمدید</h2>
+                <p>
+                    یک فضای یکپارچه برای آموزش، ارتباط، پیشرفت و کشف استعدادهای شما.
+                </p>
+            </div>
+
+            <div class="side-footer">
+                تمامی حقوق برای مدرسه من محفوظ است.
+            </div>
+        </aside>
+
+        <main class="login-main">
+            <div class="content">
+                {% if form.errors %}
+                <div class="alert alert-error">
+                    نام کاربری یا رمز عبور اشتباه است.
+                </div>
+                {% endif %}
+                <!-- انتخاب نوع ورود -->
+                <section class="section active" id="chooseSection">
+
+                    <div class="section-title">
+                        <h2>ورود به سامانه</h2>
+                        <p>برای ادامه، نوع حساب کاربری خود را انتخاب کنید.</p>
+                    </div>
+
+                    <button class="choice-card" onclick="showSection('schoolSection')">
+                        <div class="choice-icon">🏫</div>
+                        <div>
+                            <h3>اعضای مدرسه</h3>
+                            <p>دانش‌آموز، دبیر، مدیر، معاون و والدین</p>
+                        </div>
+                        <span class="choice-arrow">←</span>
+                    </button>
+
+                    <button class="choice-card" onclick="showSection('publicSection')">
+                        <div class="choice-icon">🌐</div>
+                        <div>
+                            <h3>کاربران عمومی</h3>
+                            <p>خریداران دوره‌ها و جزوه‌های آموزشی</p>
+                        </div>
+                        <span class="choice-arrow">←</span>
+                    </button>
+
+                </section>
+
+                <!-- ورود اعضای مدرسه -->
+                <section class="section" id="schoolSection">
+
+                    <button class="back-button" onclick="showSection('chooseSection')">
+                        → بازگشت به انتخاب نوع ورود
+                    </button>
+
+                    <div class="section-title">
+                        <h2>ورود اعضای مدرسه</h2>
+                        <p>برای ورود به پنل مدرسه، اطلاعات خود را وارد کنید.</p>
+                    </div>
+
+                    <form id="schoolForm" method="post" action="{% url 'users:school_login' %}">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="school-identifier">نام کاربری یا کد دانش‌آموزی</label>
+                            <input type="text" id="school-identifier" name="identifier"
+                                placeholder="نام کاربری خود را وارد کنید" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="school-password">رمز عبور</label>
+                            <input type="password" id="school-password" name="password" placeholder="رمز عبور" required>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            ورود به پنل مدرسه
+                        </button>
+                    </form>
+
+
+                    <div class="notice">
+                        حساب‌های اعضای مدرسه توسط مدیریت ایجاد یا تأیید می‌شوند.
+                    </div>
+
+                </section>
+
+                <!-- ورود کاربران عمومی -->
+                <section class="section" id="publicSection">
+
+                    <button class="back-button" onclick="showSection('chooseSection')">
+                        → بازگشت به انتخاب نوع ورود
+                    </button>
+
+                    <div class="section-title">
+                        <h2>ورود کاربران عمومی</h2>
+                        <p>به آکادمی آموزشی مدرسه من خوش آمدید.</p>
+                    </div>
+
+                    <form id="publicForm" method="post" action="{% url 'users:public_login' %}">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="public-identifier">نام کاربری، شماره موبایل یا ایمیل</label>
+                            <input type="text" id="public-identifier" name="identifier"
+                                placeholder="نام کاربری، شماره موبایل یا ایمیل" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="public-password">رمز عبور</label>
+                            <input type="password" id="public-password" name="password" placeholder="رمز عبور" required>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            ورود به حساب کاربری
+                        </button>
+                    </form>
+
+                    <div class="switch-text">
+                        حساب کاربری ندارید؟
+                        <button onclick="showSection('registerSection')">ثبت‌نام کنید</button>
+                    </div>
+
+                </section>
+
+                <!-- ثبت نام کاربران عمومی -->
+                <section class="section" id="registerSection">
+
+                    <button class="back-button" onclick="showSection('publicSection')">
+                        → بازگشت به ورود
+                    </button>
+
+                    <div class="section-title">
+                        <h2>ایجاد حساب کاربری</h2>
+                        <p>برای استفاده از خدمات آکادمی ثبت‌نام کنید.</p>
+                    </div>
+
+                    <form id="registerForm" method="post" action="{% url 'users:register' %}">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="full-name">نام و نام خانوادگی</label>
+                            <input type="text" id="full-name" name="full_name" placeholder="نام کامل" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone-number">شماره موبایل</label>
+                            <input type="tel" id="phone-number" name="phone_number" placeholder="09xxxxxxxxx" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" name="email" placeholder="example@gmail.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password1">رمز عبور</label>
+                            <input type="password" id="password1" name="password1" placeholder="حداقل ۸ کاراکتر"
+                                minlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password2">تکرار رمز عبور</label>
+                            <input type="password" id="password2" name="password2"
+                                placeholder="رمز عبور را مجدداً وارد کنید" required>
+                        </div>
+
+                        <button type="submit" class="submit-button">
+                            ایجاد حساب کاربری
+                        </button>
+                    </form>
+
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll(".section");
+
+            sections.forEach(section => {
+                section.classList.remove("active");
+            });
+
+            const selectedSection = document.getElementById(sectionId);
+
+            if (selectedSection) {
+                selectedSection.classList.add("active");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

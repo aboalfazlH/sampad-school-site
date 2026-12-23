@@ -189,3 +189,24 @@ class TeacherGradeEntryView(LoginRequiredMixin, TemplateView):
         return self.render_to_response(
             self.get_context_data(formset=formset)
         )
+
+class StudentGradesView(LoginRequiredMixin, ListView):
+    template_name = "education/student_grades.html"
+    context_object_name = "grades"
+
+    def get_queryset(self):
+        if not hasattr(self.request.user, "student"):
+            raise PermissionDenied
+
+        return SubjectGrade.objects.filter(
+            enrollment__student=self.request.user.student
+        ).select_related(
+            "subject",
+            "enrollment",
+            "enrollment__classroom",
+            "enrollment__academic_year",
+        ).order_by(
+            "-enrollment__academic_year__start_date",
+            "subject__name",
+            "term",
+        )
