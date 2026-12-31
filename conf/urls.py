@@ -9,6 +9,7 @@ urlpatterns = [
     path('',include('core.urls')),
     path("users/", include("users.urls")),
     path("education/", include("education.urls")),
+    path('captcha/', include('captcha.urls')),
 ]
 
 if settings.DEBUG:

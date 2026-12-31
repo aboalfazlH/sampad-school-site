@@ -1,15 +1,202 @@
 
-<h2>{{ dashboard_title }}</h2>
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
 
-<p>خوش آمدید {{ request.user.get_full_name }}</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102c50">
 
-{% if dashboard_role == "student" %}
-    <a href="{% url 'education:student_grades' %}" class="btn btn-primary">
-        مشاهده نمرات من
-    </a>
-{% endif %}
+    <title>پنل دانش‌آموز | مدرسه تیزهوشان سیرجان</title>
 
-<form method="post" action="{% url 'users:logout' %}">
-    {% csrf_token %}
-    <button type="submit">خروج از حساب</button>
-</form>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/student-panel.css' %}">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">م</div>
+
+                <div>
+                    <strong>مدرسه من</strong>
+                    <small>پنل دانش‌آموز</small>
+                </div>
+
+                <button class="icon-btn close-sidebar"
+                        id="closeSidebar"
+                        type="button"
+                        aria-label="بستن منو">
+                    ×
+                </button>
+            </div>
+
+            <div class="student-mini">
+
+                <div class="avatar">
+                    {{ student_initial }}
+                </div>
+
+                <div>
+                    <strong>{{ student_name }}</strong>
+
+                    <small>
+                        پایه {{ student.get_grade_level_display }}
+
+                        {% if enrollment %}
+                            · {{ enrollment.classroom.name }}
+                        {% endif %}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="nav-menu" aria-label="منوی اصلی">
+
+                <span class="nav-caption">فضای دانش‌آموزی</span>
+
+                <button class="nav-link active" type="button" data-page="dashboard">
+                    <span class="nav-icon">⌂</span>
+                    داشبورد
+                </button>
+
+                <button class="nav-link" type="button" data-page="content">
+                    <span class="nav-icon">▤</span>
+                    دوره‌ها و محتوای من
+                </button>
+
+                <button class="nav-link" type="button" data-page="timetable">
+                    <span class="nav-icon">▦</span>
+                    برنامه کلاسی
+                </button>
+
+                <button class="nav-link" type="button" data-page="exams">
+                    <span class="nav-icon">▣</span>
+                    برنامه امتحانات
+                </button>
+
+                <button class="nav-link" type="button" data-page="grades">
+                    <span class="nav-icon">↗</span>
+                    نمرات و پیشرفت
+                </button>
+
+                <button class="nav-link" type="button" data-page="club">
+                    <span class="nav-icon">✦</span>
+                    باشگاه خلاقیت
+                </button>
+
+                <button class="nav-link" type="button" data-page="news">
+                    <span class="nav-icon">▧</span>
+                    اخبار و اطلاعیه‌ها
+                </button>
+
+                <button class="nav-link" type="button" data-page="counseling">
+                    <span class="nav-icon">☏</span>
+                    ارتباط با مشاور
+                </button>
+
+                <span class="nav-caption nav-caption-bottom">حساب کاربری</span>
+
+                <button class="nav-link" type="button" data-page="settings">
+                    <span class="nav-icon">⚙</span>
+                    تنظیمات حساب
+                </button>
+
+            </nav>
+
+            <form method="post" action="{% url 'users:logout' %}" id="logoutForm">
+                {% csrf_token %}
+
+                <button class="logout-btn" type="submit" id="logoutBtn">
+                    <span>↪</span>
+                    خروج از حساب
+                </button>
+            </form>
+
+            <div class="sidebar-footer">
+                نسخه نمایشی پنل · مدرسه من
+            </div>
+
+        </aside>
+
+        <main class="main-area">
+
+            <header class="topbar">
+
+                <div class="topbar-right">
+
+                    <button class="icon-btn menu-toggle"
+                            id="menuToggle"
+                            type="button"
+                            aria-label="باز کردن منو">
+                        ☰
+                    </button>
+
+                    <div>
+                        <span class="eyebrow">فضای یادگیری تو</span>
+                        <h1 id="pageHeading">داشبورد</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-left">
+
+                    <button class="icon-btn notification-btn"
+                            id="notificationBtn"
+                            type="button"
+                            aria-label="اعلان‌ها">
+                        ♧
+                        <i></i>
+                    </button>
+
+                    <div class="top-user">
+
+                        <div class="avatar small">
+                            {{ student_initial }}
+                        </div>
+
+                        <div>
+                            <strong>{{ student_name }}</strong>
+                            <small>دانش‌آموز</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <div class="page-wrap" id="pageContent">
+                <div class="loading-state">
+                    در حال بارگذاری...
+                </div>
+            </div>
+
+            <footer class="main-footer">
+                <span>© تمامی حقوق برای مدرسه تیزهوشان سیرجان محفوظ است.</span>
+                <span>آینده‌ای روشن، با دانشی برتر</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    {{ student_dashboard_data|json_script:"student-dashboard-data" }}
+
+    <script src="{% static 'js/student-panel.js' %}"></script>
+
+</body>
+</html>

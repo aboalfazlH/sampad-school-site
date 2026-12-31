@@ -24,7 +24,7 @@ DJANGO_APPS = [
 ]
 
 THIRD_PARTY_APPS = [
-
+    'captcha',
 ]
 
 LOCAL_APPS = [
@@ -114,3 +114,11 @@ AUTHENTICATION_BACKENDS = [
     "users.backends.SchoolAuthenticationBackend",
     "users.backends.PublicAuthenticationBackend",
 ]
+
+CAPTCHA_IMAGE_SIZE = (220, 80)
+CAPTCHA_FONT_SIZE = 32
+CAPTCHA_LENGTH = 5
+CAPTCHA_NOISE_FUNCTIONS = (
+    'captcha.helpers.noise_arcs',
+    'captcha.helpers.noise_dots',
+)

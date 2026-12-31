@@ -65,55 +65,63 @@
                 <p>لطفاً اطلاعات زیر را تکمیل کنید تا پیام شما بررسی شود.</p>
             </div>
 
-            <form id="contactForm" novalidate>
-                <div class="field">
-                    <label for="fullName">نام و نام خانوادگی</label>
-                    <input id="fullName" name="fullName" type="text" placeholder="نام خود را وارد کنید" autocomplete="name" required minlength="3">
-                    <small class="field-error" data-error="fullName"></small>
-                </div>
+            <form class="contact-form" id="contactForm" method="POST">
+                {% csrf_token %}
 
-                <div class="field">
-                    <label for="phone">شماره تماس</label>
-                    <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="شماره تماس خود را وارد کنید" autocomplete="tel" required>
-                    <small class="field-error" data-error="phone"></small>
-                </div>
+                <h3>ارسال پیام به مدرسه</h3>
 
-                <div class="field">
-                    <label for="messageType">نوع پیام</label>
-                    <div class="select-wrap">
-                        <select id="messageType" name="messageType" required>
-                            <option value="">انتخاب کنید</option>
-                            <option value="پیشنهاد">پیشنهاد</option>
-                            <option value="انتقاد">انتقاد</option>
-                            <option value="شکایت">شکایت</option>
-                            <option value="درخواست">درخواست</option>
-                            <option value="سایر موارد">سایر موارد</option>
-                        </select>
+                <label for="name">نام و نام خانوادگی</label>
+                <input type="text" id="name" name="full_name" placeholder="نام خود را وارد کنید" maxlength="110"
+                    required>
+
+                <label for="phone">شماره تماس</label>
+                <input type="tel" id="phone" name="phone_number" placeholder="شماره تماس خود را وارد کنید" required>
+
+                <label for="subject">نوع پیام</label>
+                <select id="subject" name="message_type" required>
+                    <option value="">انتخاب کنید</option>
+                    <option value="suggestion">پیشنهاد</option>
+                    <option value="criticism">انتقاد</option>
+                    <option value="complaint">شکایت</option>
+                    <option value="request_to_contact_management">
+                        درخواست ارتباط با مدیریت
+                    </option>
+                </select>
+
+                <label for="message">متن پیام</label>
+                <textarea id="message" name="message" rows="5" maxlength="1024" placeholder="پیام خود را بنویسید..."
+                    required></textarea>
+
+                <div class="captcha-wrapper">
+
+                    <label>کد امنیتی</label>
+
+                    <div class="captcha-box">
+                        {{ ticket_form.captcha }}
+                        <button type="button" id="refreshCaptcha" data-refresh-url="{% url 'captcha-refresh' %}" class="captcha-refresh">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30px" height="30px"><path d="M 15 3 C 12.031398 3 9.3028202 4.0834384 7.2070312 5.875 A 1.0001 1.0001 0 1 0 8.5058594 7.3945312 C 10.25407 5.9000929 12.516602 5 15 5 C 20.19656 5 24.450989 8.9379267 24.951172 14 L 22 14 L 26 20 L 30 14 L 26.949219 14 C 26.437925 7.8516588 21.277839 3 15 3 z M 4 10 L 0 16 L 3.0507812 16 C 3.562075 22.148341 8.7221607 27 15 27 C 17.968602 27 20.69718 25.916562 22.792969 24.125 A 1.0001 1.0001 0 1 0 21.494141 22.605469 C 19.74593 24.099907 17.483398 25 15 25 C 9.80344 25 5.5490109 21.062074 5.0488281 16 L 8 16 L 4 10 z"/></svg></button>
+                        </button>
                     </div>
-                    <small class="field-error" data-error="messageType"></small>
-                </div>
 
-                <div class="field">
-                    <label for="message">متن پیام</label>
-                    <textarea id="message" name="message" rows="6" placeholder="پیام خود را بنویسید..." required minlength="10"></textarea>
-                    <div class="textarea-bottom">
-                        <small class="field-error" data-error="message"></small>
-                        <small class="character-count"><span id="charCount">۰</span> / ۱۰۰۰</small>
+                    {% if ticket_form.captcha.errors %}
+                    <div class="form-errors">
+                        {{ ticket_form.captcha.errors }}
                     </div>
+                    {% endif %}
+
                 </div>
 
-                <button class="submit-button" type="submit">
-                    <span>ارسال پیام</span>
-                    <span class="button-arrow" aria-hidden="true">←</span>
+                <button type="submit" class="btn btn-primary">
+                    ارسال پیام
                 </button>
-                <p class="form-note">اطلاعات واردشده فقط برای پیگیری پیام شما استفاده می‌شود.</p>
-                <div class="success-message" id="successMessage" role="status" aria-live="polite" hidden>
-                    <span class="success-check">✓</span>
-                    <div>
-                        <strong>پیام شما آماده ثبت است.</strong>
-                        <p>این نسخه نمایشی است؛ برای ارسال و ذخیره واقعی پیام باید فرم به بک‌اند متصل شود.</p>
-                    </div>
-                </div>
+
+                <p id="formMessage" class="form-message" aria-live="polite">
+                    {% if messages %}
+                    {% for msg in messages %}
+                    {{ msg }}
+                    {% endfor %}
+                    {% endif %}
+                </p>
             </form>
         </section>
     </section>

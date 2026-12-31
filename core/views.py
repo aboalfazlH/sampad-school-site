@@ -1,14 +1,63 @@
+
 from django.views import generic
+from django.shortcuts import redirect
+from django.contrib import messages
+
 from .models import GalleryItem
+from .forms import TicketForm
+
+from news.models import Announcements
+from users.models import Teacher
 
 
-class MainPageView(generic.TemplateView):
+class TicketHandlerMixin:
+
+    def post(self, request, *args, **kwargs):
+        
+        form = TicketForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                'پیام شما با موفقیت ارسال شد.'
+            )
+
+            return redirect(request.path)
+
+        context = self.get_context_data()
+        context['ticket_form'] = form
+
+        return self.render_to_response(context)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        if 'ticket_form' not in context:
+            context['ticket_form'] = TicketForm()
+
+        return context
+
+
+class MainPageView(TicketHandlerMixin, generic.TemplateView):
     template_name = 'core/home.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['gallery_items'] = GalleryItem.objects.all()[:4]
+        context['announcements'] = Announcements.objects.all()[:3]
+        context['teachers'] = Teacher.objects.all()[:3]
+
+        return context
+
 
 class AboutPageView(generic.TemplateView):
     template_name = 'core/about.html'
 
-class ContactPageView(generic.TemplateView):
+
+class ContactPageView(TicketHandlerMixin, generic.TemplateView):
     template_name = 'core/contact.html'
 
 
@@ -34,4 +83,5 @@ class GalleryView(generic.TemplateView):
             }
             for item in items
         ]
+
         return context

@@ -33,7 +33,7 @@
             <a href="../LEARNING_PAGE/Learning.html">بخش آموزشی</a>
             <a href="../CADR_PAGE/Teachers.html">دبیران</a>
             <a href="../ACHIEVEMENTS_PAGE/Achievements.html">افتخارات</a>
-            <a href="../GALLERY_PAGE/Gallery.html">گالری</a>
+            <a href="{% url 'core:gallery' %}">گالری</a>
             <a href="{% url 'core:contact' %}">ارتباط با ما</a>
             <a href="../student-dashboard/student.html">داشبورد</a>
         {% if user.is_anonymous %}

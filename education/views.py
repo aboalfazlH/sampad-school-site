@@ -32,19 +32,21 @@ class TeacherAssignmentsView(LoginRequiredMixin, ListView):
             "academic_year",
         )
 
-
 class TeacherGradeEntryView(LoginRequiredMixin, TemplateView):
     template_name = "education/teacher_grade_entry.html"
 
     def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        
         if not hasattr(request.user, "teacher"):
             raise PermissionDenied
 
         if request.user.must_change_password:
-            return redirect("change_password")
+            return redirect("users:change_password")
 
         if not request.user.profile_completed:
-            return redirect("edit_profile")
+            return redirect("users:edit_profile")
 
         return super().dispatch(request, *args, **kwargs)
 
@@ -181,7 +183,7 @@ class TeacherGradeEntryView(LoginRequiredMixin, TemplateView):
                     )
 
             return redirect(
-                "teacher_grade_entry",
+                "education:teacher_grade_entry",
                 assignment_id=assignment.pk,
                 term=self.kwargs["term"],
             )

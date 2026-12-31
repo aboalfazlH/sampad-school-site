@@ -1,5 +1,6 @@
 {% extends 'base/base.html' %}
 {% load static %}
+{% load jalali_tags %}
 
 {% block title %}
 صفحه ی اصلی
@@ -23,7 +24,8 @@
             </h1>
 
             <p>
-                محیطی پویا برای یادگیری، خلاقیت، رشد استعدادها و ساختن آینده‌ای روشن برای دانش‌آموزان پایه‌های هفتم، هشتم و نهم.
+                محیطی پویا برای یادگیری، خلاقیت، رشد استعدادها و ساختن آینده‌ای روشن برای دانش‌آموزان پایه‌های هفتم،
+                هشتم و نهم.
             </p>
 
             <div class="hero-buttons">
@@ -56,12 +58,29 @@
         </div>
 
         <div class="quick-grid">
-
-            <a href="#" class="quick-card">
+            {% if user.is_annonymous %}
+            <a href="{% url 'users:login' %}" class="quick-card">
                 <img src="{% static 'images/icons/login.png' %}" alt="آیکون ورود">
-                <h3>ورود دانش‌آموز</h3>
+                <h3>ورود به سایت</h3>
                 <p>مشاهده تکالیف، نمرات و برنامه‌ها</p>
             </a>
+            {% else %}
+
+            {% if user.is_staff %}
+            <a href="{% url 'admin:index' %}" class="quick-card">
+                <img src="{% static 'images/icons/admin.png' %}" alt="آیکون ورود">
+                <h3>ورود به پنل ادمین</h3>
+                <p>مشاهده تکالیف، نمرات و برنامه‌ها</p>
+            </a>
+            {% endif %}
+
+            <a href="{% url 'users:login' %}" class="quick-card">
+                <img src="{% static 'images/icons/login.png' %}" alt="آیکون ورود">
+                <h3>ورود به پنل کاربری</h3>
+                <p>مشاهده تکالیف، نمرات و برنامه‌ها</p>
+            </a>
+            {% endif %}
+
 
             <a href="#" class="quick-card">
                 <img src="{% static 'images/icons/calendar.png' %}" alt="آیکون تقویم">
@@ -87,7 +106,7 @@
                 <p>شرکت در چالش‌ها و مسابقات</p>
             </a>
 
-            <a href="#" class="quick-card">
+            <a href="{% url 'core:contact' %}" class="quick-card">
                 <img src="{% static 'images/icons/call.png' %}" alt="آیکون ارتباط">
                 <h3>ارتباط با مدرسه</h3>
                 <p>ارسال پیشنهاد و انتقاد</p>
@@ -113,7 +132,8 @@
             <h2>مدرسه‌ای برای ساختن آینده‌ای بهتر</h2>
 
             <p>
-                مدرسه من فضایی آموزشی و پرورشی برای رشد علمی، اخلاقی، اجتماعی و خلاقیت دانش‌آموزان است. ما تلاش می‌کنیم با همکاری دبیران، خانواده‌ها و دانش‌آموزان، محیطی امن و پویا ایجاد کنیم.
+                مدرسه من فضایی آموزشی و پرورشی برای رشد علمی، اخلاقی، اجتماعی و خلاقیت دانش‌آموزان است. ما تلاش می‌کنیم
+                با همکاری دبیران، خانواده‌ها و دانش‌آموزان، محیطی امن و پویا ایجاد کنیم.
             </p>
 
             <div class="about-list">
@@ -176,40 +196,20 @@
         </div>
 
         <div class="news-grid" id="news-1">
-
+            {% for announcement in announcements %}
             <article class="news-card">
-                <img src="../img/download (2).jpg" alt="خبر آموزشی">
+                <img src="{{ announcement.thumbnail.url }}" alt="خبر آموزشی">
                 <div class="news-content">
                     <span class="news-category">آموزشی</span>
-                    <small>۱۴۰۵/۰۸/۱۰</small>
-                    <h3>برگزاری آزمون‌های دوره‌ای پایه‌های هفتم تا نهم</h3>
-                    <p>برنامه آزمون‌های دوره‌ای در سامانه مدرسه قرار می‌گیرد.</p>
+                    <small>{{ announcement.write_at|to_jalali }}</small>
+                    <h3>{{ announcement.title }}</h3>
+                    <p>{{ announcement.description|truncatewords:10 }}</p>
                     <a href="#">ادامه مطلب ←</a>
                 </div>
             </article>
-
-            <article class="news-card">
-                <img src="../img/download (3).jpg" alt="خبر فرهنگی">
-                <div class="news-content">
-                    <span class="news-category">فرهنگی</span>
-                    <small>۱۴۰۵/۰۸/۱۲</small>
-                    <h3>برگزاری جشنواره آثار و توانمندی‌های دانش‌آموزی</h3>
-                    <p>دانش‌آموزان می‌توانند آثار خود را برای شرکت در جشنواره ارسال کنند.</p>
-                    <a href="#">ادامه مطلب ←</a>
-                </div>
-            </article>
-
-            <article class="news-card">
-                <img src="../img/images.jpg" alt="خبر ورزشی">
-                <div class="news-content">
-                    <span class="news-category">ورزشی</span>
-                    <small>۱۴۰۵/۰۸/۱۵</small>
-                    <h3>مسابقات ورزشی بین کلاس‌های مدرسه</h3>
-                    <p>رقابت‌های دوستانه ورزشی با حضور دانش‌آموزان برگزار می‌شود.</p>
-                    <a href="#">ادامه مطلب ←</a>
-                </div>
-            </article>
-
+            {% empty %}
+            <p>خبری یافت نشد</p>
+            {% endfor %}
         </div>
 
         <div class="center-button">
@@ -299,31 +299,23 @@
         </div>
 
         <div class="teachers-grid">
-
+            {% for teacher in teachers %}
             <div class="teacher-card">
                 <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
-                <h3>نام و نام خانوادگی</h3>
-                <span>دبیر ریاضی</span>
-                <p>آموزش مفهومی و تقویت مهارت حل مسئله</p>
-                <a href="#">مشاهده معرفی ←</a>
+                <h3>{{ teacher.user.get_full_name }}</h3>
+                <span>
+                    معلم {{ teacher.subject_names|join:"، "|default:"بدون درس تخصیص‌یافته" }}
+                </span>
+                <p>
+                    {{ teacher.user.bio|default:"" }}
+                </p>
+                <a href="#">
+                    مشاهده معرفی ←
+                </a>
             </div>
-
-            <div class="teacher-card">
-                <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
-                <h3>نام و نام خانوادگی</h3>
-                <span>دبیر علوم تجربی</span>
-                <p>آموزش علمی همراه با فعالیت‌های عملی</p>
-                <a href="#">مشاهده معرفی ←</a>
-            </div>
-
-            <div class="teacher-card">
-                <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
-                <h3>نام و نام خانوادگی</h3>
-                <span>مشاور مدرسه</span>
-                <p>راهنمایی تحصیلی و پشتیبانی دانش‌آموزان</p>
-                <a href="#">مشاهده معرفی ←</a>
-            </div>
-
+            {% empty %}
+            <p>هنوز معلمی ثبت نشده است.</p>
+            {% endfor %}
         </div>
 
         <div class="center-button">
@@ -381,10 +373,14 @@
         </div>
 
         <div class="gallery-grid">
-            <a href="#"><img src="images/gallery-1.jpg" alt="مراسم مدرسه"><span>مراسم‌های مدرسه</span></a>
-            <a href="#"><img src="images/gallery-2.jpg" alt="اردوی مدرسه"><span>اردوهای دانش‌آموزی</span></a>
-            <a href="#"><img src="images/gallery-3.jpg" alt="آزمایشگاه"><span>فعالیت‌های آزمایشگاهی</span></a>
-            <a href="#"><img src="images/gallery-4.jpg" alt="کتابخانه"><span>کتابخانه و امکانات</span></a>
+            {% for item in gallery_items %}
+            <a href="#">
+                <img src="{{ item.image.url }}" alt="{{ item.title }}"><span>{{ item.title }}</span>
+
+            </a>
+            {% empty %}
+            <p>تصویری پیدا نشد</p>
+            {% endfor %}
         </div>
 
         <div class="center-button">
@@ -427,31 +423,64 @@
                 </div>
             </div>
 
-            <form class="contact-form" id="contactForm">
+            <form class="contact-form" id="contactForm" method="POST">
+                {% csrf_token %}
+
                 <h3>ارسال پیام به مدرسه</h3>
 
                 <label for="name">نام و نام خانوادگی</label>
-                <input type="text" id="name" placeholder="نام خود را وارد کنید" required>
+                <input type="text" id="name" name="full_name" placeholder="نام خود را وارد کنید" maxlength="110"
+                    required>
 
                 <label for="phone">شماره تماس</label>
-                <input type="tel" id="phone" placeholder="شماره تماس خود را وارد کنید" required>
+                <input type="tel" id="phone" name="phone_number" placeholder="شماره تماس خود را وارد کنید" required>
 
                 <label for="subject">نوع پیام</label>
-                <select id="subject" required>
+                <select id="subject" name="message_type" required>
                     <option value="">انتخاب کنید</option>
-                    <option>پیشنهاد</option>
-                    <option>انتقاد</option>
-                    <option>شکایت</option>
-                    <option>درخواست ارتباط با مدیریت</option>
+                    <option value="suggestion">پیشنهاد</option>
+                    <option value="criticism">انتقاد</option>
+                    <option value="complaint">شکایت</option>
+                    <option value="request_to_contact_management">
+                        درخواست ارتباط با مدیریت
+                    </option>
                 </select>
 
                 <label for="message">متن پیام</label>
-                <textarea id="message" rows="5" placeholder="پیام خود را بنویسید..." required></textarea>
+                <textarea id="message" name="message" rows="5" maxlength="1024" placeholder="پیام خود را بنویسید..."
+                    required></textarea>
+                <div class="captcha-wrapper">
 
-                <button type="submit" class="btn btn-primary">ارسال پیام</button>
-                <p id="formMessage" class="form-message" aria-live="polite"></p>
+                    <label>کد امنیتی</label>
+
+                    <div class="captcha-box">
+                        {{ ticket_form.captcha }}
+
+                        <button type="button"id="refreshCaptcha"data-refresh-url="{% url 'captcha-refresh' %}" class="captcha-refresh">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="30px" height="30px"><path d="M 15 3 C 12.031398 3 9.3028202 4.0834384 7.2070312 5.875 A 1.0001 1.0001 0 1 0 8.5058594 7.3945312 C 10.25407 5.9000929 12.516602 5 15 5 C 20.19656 5 24.450989 8.9379267 24.951172 14 L 22 14 L 26 20 L 30 14 L 26.949219 14 C 26.437925 7.8516588 21.277839 3 15 3 z M 4 10 L 0 16 L 3.0507812 16 C 3.562075 22.148341 8.7221607 27 15 27 C 17.968602 27 20.69718 25.916562 22.792969 24.125 A 1.0001 1.0001 0 1 0 21.494141 22.605469 C 19.74593 24.099907 17.483398 25 15 25 C 9.80344 25 5.5490109 21.062074 5.0488281 16 L 8 16 L 4 10 z"/></svg>
+                        </button>
+                    </div>
+
+                    {% if ticket_form.captcha.errors %}
+                    <div class="form-errors">
+                        {{ ticket_form.captcha.errors }}
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    ارسال پیام
+                </button>
+
+                <p id="formMessage" class="form-message" aria-live="polite">
+                    {% if messages %}
+                    {% for msg in messages %}
+                    {{ msg }}
+                    {% endfor %}
+                    {% endif %}
+                </p>
             </form>
-
         </div>
 
     </div>

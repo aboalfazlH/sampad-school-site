@@ -18,6 +18,10 @@ from .forms import (
     UserRegistrationForm,
     ProfileUpdateForm,
 )
+from education.models import (
+    AcademicYear,
+    Enrollment
+)
 
 
 class UserLoginView(TemplateView):
@@ -97,15 +101,15 @@ class ProfileUpdateView(LoginRequiredMixin,UpdateView):
 class UserLogoutView(LoginRequiredMixin, LogoutView):
     next_page = reverse_lazy("users:login")
 
-class BaseDashboardView(
-    LoginRequiredMixin,
-    TemplateView,
-):
+class BaseDashboardView(LoginRequiredMixin,TemplateView,):
     dashboard_role = None
     dashboard_title = ""
 
     def dispatch(self, request, *args, **kwargs):
         user = request.user
+
+        if not user.is_authenticated:
+            return self.handle_no_permission()
 
         if user.must_change_password:
             return redirect("users:change_password")
@@ -126,10 +130,54 @@ class BaseDashboardView(
 
         return context
 
+from education.models import Enrollment
+
+
+
 class StudentDashboardView(BaseDashboardView):
     template_name = "users/dashboards/student.html"
     dashboard_role = "student"
     dashboard_title = "پنل دانش‌آموز"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        user = self.request.user
+        student = user.student
+
+        enrollment = Enrollment.objects.filter(
+            student=student,
+            academic_year__is_active=True,
+        ).select_related(
+            "classroom",
+            "academic_year",
+        ).first()
+
+        context["student"] = student
+        context["enrollment"] = enrollment
+
+        context["student_name"] = (
+            user.__str__()
+        )
+
+        context["student_initial"] = (
+            context["student_name"][0]
+            if context["student_name"]
+            else "؟"
+        )
+
+        context["student_dashboard_data"] = {
+            "name": context["student_name"],
+            "initial": context["student_initial"],
+            "grade": student.get_grade_level_display(),
+            "classroom": (
+                enrollment.classroom.name
+                if enrollment else ""
+            ),
+            "student_number": user.username,
+        }
+
+        return context
 
 class TeacherDashboardView(BaseDashboardView):
     template_name = "users/dashboards/teacher.html"

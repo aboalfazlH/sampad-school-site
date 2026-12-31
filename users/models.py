@@ -1,4 +1,3 @@
-
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.validators import UnicodeUsernameValidator
@@ -83,8 +82,7 @@ class User(AbstractUser):
 
     def __str__(self):
         return (
-            self.display_name
-            or self.get_full_name()
+            self.get_full_name()
             or self.username
         )
 

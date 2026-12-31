@@ -956,3 +956,32 @@ img {
         flex-direction: column;
     }
 }
+.captcha-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.captcha-box img {
+    width: 220px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.captcha-refresh {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #00000000;
+    color: white;
+    transition: 0.2s;
+}
+
+.captcha-refresh:hover {
+    opacity: 0.8;
+}
