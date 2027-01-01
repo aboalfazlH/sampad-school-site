@@ -19,7 +19,6 @@ from .forms import (
     ProfileUpdateForm,
 )
 from education.models import (
-    AcademicYear,
     Enrollment
 )
 

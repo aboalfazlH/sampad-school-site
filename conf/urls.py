@@ -6,10 +6,13 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    
+    path('captcha/', include('captcha.urls')),
+    
     path('',include('core.urls')),
     path("users/", include("users.urls")),
     path("education/", include("education.urls")),
-    path('captcha/', include('captcha.urls')),
+    path("news/", include("news.urls")),
 ]
 
 if settings.DEBUG:

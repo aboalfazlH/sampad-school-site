@@ -1,0 +1,97 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% load jalali_tags %}
+
+{% block title %}
+اخبار و اطلاعیه ها
+{% endblock title %}
+
+{% block meta %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{% endblock meta %}
+
+{% block styles %}
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/news-list.css' %}">
+{% endblock styles %}
+
+{% block content %}
+<main class="news-page">
+    <section class="news-intro">
+        <span class="eyebrow">تازه‌های مدرسه</span>
+        <h1>اخبار و اطلاعیه‌ها</h1>
+        <p>از آخرین رویدادها، برنامه‌ها و اطلاعیه‌های مدرسه باخبر شوید.</p>
+    </section>
+
+    <section class="news-tools" aria-label="جست‌وجو و دسته‌بندی اخبار">
+        <div class="filters" id="categoryFilters">
+            <button class="filter-chip active" data-category="all">همه اخبار</button>
+            <button class="filter-chip" data-category="educational">آموزشی</button>
+            <button class="filter-chip" data-category="cultural">فرهنگی</button>
+            <button class="filter-chip" data-category="sports">ورزشی</button>
+            <button class="filter-chip" data-category="management">مدیریت</button>
+            <button class="filter-chip" data-category="trips">اردوها و جشنواره‌ها</button>
+            <button class="filter-chip" data-category="competitions">مسابقات</button>
+            <button class="filter-chip" data-category="celebrations">جشن‌ها</button>
+        </div>
+        <label class="search-box">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="newsSearch" type="search" placeholder="جست‌وجو در اخبار..." autocomplete="off">
+    </label>
+    </section>
+
+    <section class="news-grid" id="newsGrid" aria-live="polite">
+    {% for announcement in announcements %}
+        <article class="news-card" data-category="educational" data-title="{{ announcement.title }}">
+            <div class="card-image">
+                <img src="{{ announcement.thumbnail.url }}" alt="تصویر" loading="lazy">
+                <span class="image-label">آموزشی</span>
+            </div>
+            <div class="card-content">
+                <div class="card-meta">
+                    <time datetime="2026-11-01">{{ announcement.write_at|to_jalali }}</time>
+                    <span class="category-tag educational">آموزشی</span>
+                </div>
+                <h2>{{ announcement.title }}</h2>
+                    <p>{{ announcement.description|truncatewords:25 }}</p>
+                <button class="read-more" data-read>ادامه مطلب <span>←</span></button>
+            </div>
+            <div class="article-full" hidden>
+               {{ announcement.description }}
+            </div>
+        </article>
+    {% endfor %}
+    </section>
+
+    <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-icon">⌕</span>
+        <h3>خبری پیدا نشد</h3>
+        <p>عبارت جست‌وجو یا دسته‌بندی انتخاب‌شده را تغییر دهید.</p>
+        <button id="resetFilters">نمایش همه اخبار</button>
+    </div>
+
+    <div class="load-more-wrap">
+        <button class="load-more" id="loadMore">مشاهده خبرهای بیشتر <span>↓</span></button>
+    </div>
+</main>
+
+<div class="article-modal" id="articleModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" aria-label="بستن" data-close>×</button>
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-date" id="modalDate"></p>
+        <div class="modal-body" id="modalBody"></div>
+    </section>
+</div>
+
+{% endblock content %}
+
+{% block scripts %}
+<script src="{% static 'js/news-list.js' %}"></script>
+{% endblock scripts %}

@@ -165,6 +165,15 @@ class Teacher(models.Model):
     def __str__(self):
         return str(self.user)
 
+    @property
+    def subject_names(self):
+        return list(
+            self.teaching_assignments
+            .select_related('subject')
+            .values_list('subject__name', flat=True)
+            .distinct()
+        )
+
 class Parent(models.Model):
 
     user = models.OneToOneField(

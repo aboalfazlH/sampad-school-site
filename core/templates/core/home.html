@@ -213,7 +213,7 @@
         </div>
 
         <div class="center-button">
-            <a href="#" class="btn btn-outline">مشاهده همه اخبار</a>
+            <a href="{% url 'news:list' %}" class="btn btn-outline">مشاهده همه اخبار</a>
         </div>
     </div>
 </section>
@@ -304,7 +304,7 @@
                 <img src="{% static 'images/icons/profile.png' %}" alt="تصویر دبیر">
                 <h3>{{ teacher.user.get_full_name }}</h3>
                 <span>
-                    معلم {{ teacher.subject_names|join:"، "|default:"بدون درس تخصیص‌یافته" }}
+                    معلم {{ teacher.subject_names|join:"، "|default:"بدون درس مخصوص" }}
                 </span>
                 <p>
                     {{ teacher.user.bio|default:"" }}
@@ -374,7 +374,7 @@
 
         <div class="gallery-grid">
             {% for item in gallery_items %}
-            <a href="#">
+            <a href="javascript:void(0)">
                 <img src="{{ item.image.url }}" alt="{{ item.title }}"><span>{{ item.title }}</span>
 
             </a>
@@ -384,7 +384,7 @@
         </div>
 
         <div class="center-button">
-            <a href="#" class="btn btn-outline">مشاهده گالری کامل</a>
+            <a href="{% url 'core:gallery' %}" class="btn btn-outline">مشاهده گالری کامل</a>
         </div>
 
     </div>
