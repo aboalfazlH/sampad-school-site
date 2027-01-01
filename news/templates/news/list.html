@@ -58,7 +58,7 @@
                 </div>
                 <h2>{{ announcement.title }}</h2>
                     <p>{{ announcement.description|truncatewords:25 }}</p>
-                <button class="read-more" data-read>ادامه مطلب <span>←</span></button>
+                <button class="read-more" onclick="window.location.href='{{ announcement.get_absolute_url }}'" data-read>ادامه مطلب <span>←</span></button>
             </div>
             <div class="article-full" hidden>
                {{ announcement.description }}

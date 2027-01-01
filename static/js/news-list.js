@@ -63,11 +63,4 @@ resetButton.addEventListener("click", () => {
     updateNews();
 });
 
-cards.forEach((card, index) => {
-    const readButton = card.querySelector("[data-read]");
-    readButton.addEventListener("click", () => {
-        window.location.href = `NewsDetail.html?id=${index + 1}`;
-    });
-});
-
 updateNews();
